@@ -15,11 +15,11 @@
 | --- | --- | --- |
 | Unit | `src/lib/todo.test.js` | 21 |
 | Giao diện | `src/App.test.jsx`, `src/App.analytics.test.jsx` | 9 |
-| E2E | `e2e/todo.spec.js` | 6 |
+| E2E | `e2e/todo.spec.js` | 5 |
 
 Unit test có đủ giá trị biên của tên công việc: 0, 1, 100 và 101 ký tự. Logic danh sách nằm trong các hàm thuần ở `src/lib/todo.js`, tách khỏi giao diện ở `src/App.jsx`.
 
-Kết quả chạy trên máy cá nhân (Windows, Node 24.24.0). Ảnh được chụp trước khi thêm test hồi quy của Mở rộng A (4 unit, 1 E2E), nên số test ít hơn bảng trên:
+Kết quả chạy trên máy cá nhân (Windows, Node 24.24.0). Ảnh được chụp trước [PR #10](https://github.com/vanniee2401/ie104-todo-app/pull/10), PR này thêm 4 unit test và thay 1 test E2E:
 
 ![26 test của npm test đều qua](images/p1-npm-test.png)
 
@@ -62,8 +62,9 @@ Pull request đã merge:
 | [#2](https://github.com/vanniee2401/ie104-todo-app/pull/2) | F3: xóa công việc | 2 unit, 1 giao diện |
 | [#3](https://github.com/vanniee2401/ie104-todo-app/pull/3) | F4: lọc công việc | 3 unit, 1 giao diện, 1 E2E |
 | [#4](https://github.com/vanniee2401/ie104-todo-app/pull/4) | Đổi tiêu đề trang | 1 E2E |
-| [#5](https://github.com/vanniee2401/ie104-todo-app/pull/5) | Theo dõi lỗi bằng Crashlytics | 1 E2E |
+| [#5](https://github.com/vanniee2401/ie104-todo-app/pull/5) | Theo dõi lỗi bằng Crashlytics (đã gỡ ở #10 vì không dùng) | 1 E2E |
 | [#6](https://github.com/vanniee2401/ie104-todo-app/pull/6) | Ghi sự kiện bằng Analytics | 3 giao diện |
+| [#10](https://github.com/vanniee2401/ie104-todo-app/pull/10) | Sửa lỗi trắng trang khi dữ liệu đã lưu bị hỏng, gỡ Crashlytics | 4 unit, 1 E2E |
 
 Cấu hình bảo vệ nhánh:
 
@@ -94,18 +95,6 @@ Pull request có test đỏ bị khóa nút merge (PR #9):
 - Production trước khi merge có tiêu đề "Todo App", sau khi merge đổi thành "Việc cần làm".
 
 Thời gian từ lúc merge đến lúc production cập nhật: **khoảng 8 giây**. GitHub ghi nhận merge lúc 08:07:44 UTC ngày 01/01/2027; Vercel bắt đầu tạo bản deploy lúc 08:07:46 và báo sẵn sàng lúc 08:07:52.
-
-## Mở rộng A: Firebase Crashlytics
-
-Crashlytics được bật trong `src/lib/firebase.js`, ngay khi nạp module, thay vì bằng component `<FirebaseCrashlytics>` trong `App`. Component đó khởi động trong `useEffect`, nên khi `App` sập ngay ở lần render đầu thì nó chưa kịp chạy và lỗi không được gửi.
-
-> **Cần bổ sung sau khi cấu hình Firebase:** ảnh lỗi thử và thời gian chờ thật (`images/a-loi-thu.png`); ảnh issue crash do dữ liệu hỏng, có mã phiên bản (`images/a-crash.png`); ảnh lỗi đã bắt sau khi sửa (`images/a-da-bat.png`); kết quả sau khi merge [PR #10](https://github.com/vanniee2401/ie104-todo-app/pull/10) sửa lỗi kèm test hồi quy.
-
-**Vì sao test ở Phần 1 không phát hiện lỗi này?** Các test đều bắt đầu với localStorage trống hoặc với dữ liệu do chính ứng dụng ghi ra, nên `JSON.parse` luôn nhận được JSON hợp lệ. Không test nào đặt dữ liệu hỏng vào khóa `todos`. Test chỉ kiểm tra những tình huống người viết đã nghĩ tới.
-
-**Biết bản sửa đã có hiệu lực nhờ thông tin nào trên Crashlytics?** Nhờ mã phiên bản gắn với mỗi lỗi, chính là 7 ký tự đầu của mã commit đã deploy. Khi lặp lại thao tác làm hỏng dữ liệu trên bản mới, lỗi mang mã commit của bản sửa và được ghi là lỗi đã bắt, không còn là crash.
-
-> **Cần bổ sung:** mã commit của bản bị lỗi và của bản đã sửa, đọc từ Crashlytics.
 
 ## Mở rộng B: Firebase Analytics
 

@@ -1,6 +1,3 @@
-import { recordError } from 'firebase/crashlytics'
-import { crashlytics } from './firebase'
-
 export const MAX_TITLE_LENGTH = 100
 const STORAGE_KEY = 'todos'
 
@@ -42,11 +39,9 @@ export function countRemaining(tasks) {
 export function loadTasks() {
   try {
     const tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    if (!Array.isArray(tasks)) throw new TypeError('todos không phải là danh sách')
-    return tasks
-  } catch (error) {
-    // Lỗi đã bắt: trang vẫn chạy, nhưng vẫn báo về Crashlytics để biết nó xảy ra
-    if (crashlytics) recordError(crashlytics, error)
+    return Array.isArray(tasks) ? tasks : []
+  } catch {
+    // Dữ liệu đã lưu bị hỏng: bắt đầu lại với danh sách rỗng thay vì trắng trang
     return []
   }
 }

@@ -43,15 +43,6 @@ test('tab trình duyệt hiện tiêu đề của trang', async ({ page }) => {
   await expect(page).toHaveTitle('Việc cần làm')
 })
 
-test('nút gây lỗi thử chỉ hiện khi có ?debug=1', async ({ page }) => {
-  const button = page.getByRole('button', { name: 'Gây lỗi thử' })
-  await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Thêm' })).toBeVisible()
-  await expect(button).toHaveCount(0)
-  await page.goto('/?debug=1')
-  await expect(button).toBeVisible()
-})
-
 test('dữ liệu đã lưu bị hỏng không làm trắng trang', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('todos', '{hỏng'))
   await page.goto('/')

@@ -24,7 +24,7 @@ Unit test có đủ giá trị biên của tên công việc: 0, 1, 100 và 101 
 ## Phần 2: GitHub Actions
 
 - Workflow xanh trên `main`: [lần chạy đầu tiên](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110191322), cả `unit-and-build` và `e2e` đều qua.
-- Pull request bị CI báo đỏ: [#1](https://github.com/vanniee2401/ie104-todo-app/pull/1), [log của job `unit-and-build`](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110235226/job/164462305362).
+- Pull request bị CI báo đỏ: [#1](https://github.com/vanniee2401/ie104-todo-app/pull/1), [log của job `unit-and-build`](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110235226/job/164462305362). PR này được mở lại thành [#9](https://github.com/vanniee2401/ie104-todo-app/pull/9).
 
 Trên nhánh `thu-loi`, test "thêm việc mới và cập nhật bộ đếm" bị cố ý đổi từ "Còn 1 việc" thành "Còn 2 việc". Log chỉ đúng dòng sai:
 
@@ -53,7 +53,7 @@ Pull request đã merge:
 | [#5](https://github.com/vanniee2401/ie104-todo-app/pull/5) | Theo dõi lỗi bằng Crashlytics | 1 E2E |
 | [#6](https://github.com/vanniee2401/ie104-todo-app/pull/6) | Ghi sự kiện bằng Analytics | 3 giao diện |
 
-> **Cần bổ sung:** ảnh cấu hình bảo vệ nhánh (`images/p3-ruleset.png`), ảnh nút merge bị khóa ở PR #1 (`images/p3-merge-khoa.png`), và thông báo GitHub trả về khi thử push thẳng lên `main`.
+> **Cần bổ sung:** ảnh cấu hình bảo vệ nhánh (`images/p3-ruleset.png`), ảnh nút merge bị khóa ở PR #9 (`images/p3-merge-khoa.png`), và thông báo GitHub trả về khi thử push thẳng lên `main`.
 
 ## Phần 4: deploy lên Vercel
 

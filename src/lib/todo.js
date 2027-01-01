@@ -37,7 +37,13 @@ export function countRemaining(tasks) {
 }
 
 export function loadTasks() {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+  try {
+    const tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(tasks) ? tasks : []
+  } catch {
+    // Dữ liệu đã lưu bị hỏng: bắt đầu lại với danh sách rỗng thay vì trắng trang
+    return []
+  }
 }
 
 export function saveTasks(tasks) {

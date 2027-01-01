@@ -22,6 +22,12 @@ const FILTERS = [
   { value: 'done', label: 'Đã xong' },
 ]
 
+const isDebug = new URLSearchParams(window.location.search).get('debug') === '1'
+
+function handleTestCrash() {
+  throw new Error('Lỗi thử Crashlytics')
+}
+
 export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
   const [title, setTitle] = useState('')
@@ -104,6 +110,12 @@ export default function App() {
           </li>
         ))}
       </ul>
+
+      {isDebug && (
+        <button type="button" onClick={handleTestCrash}>
+          Gây lỗi thử
+        </button>
+      )}
     </main>
   )
 }

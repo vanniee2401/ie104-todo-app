@@ -1,5 +1,4 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
-import { getCrashlytics } from 'firebase/crashlytics'
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -16,10 +15,4 @@ export const app = config.apiKey
   ? getApps().length === 0
     ? initializeApp(config)
     : getApp()
-  : null
-
-// Bật ngay khi nạp module, trước khi React render. Component <FirebaseCrashlytics>
-// chỉ khởi động trong useEffect, nên sẽ bỏ lỡ lỗi làm sập App ngay lần render đầu.
-export const crashlytics = app
-  ? getCrashlytics(app, { appVersion: import.meta.env.VITE_APP_VERSION })
   : null

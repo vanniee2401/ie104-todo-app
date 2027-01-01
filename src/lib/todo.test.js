@@ -97,4 +97,12 @@ describe('lưu trữ', () => {
     expect(localStorage.getItem('todos')).not.toBeNull()
     expect(loadTasks()).toEqual(tasks)
   })
+
+  it.each(['{hỏng', '', 'null', '{}'])(
+    'trả về danh sách rỗng khi dữ liệu đã lưu bị hỏng: %j',
+    (saved) => {
+      localStorage.setItem('todos', saved)
+      expect(loadTasks()).toEqual([])
+    },
+  )
 })

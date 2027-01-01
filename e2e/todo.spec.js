@@ -51,3 +51,10 @@ test('nút gây lỗi thử chỉ hiện khi có ?debug=1', async ({ page }) => 
   await page.goto('/?debug=1')
   await expect(button).toBeVisible()
 })
+
+test('dữ liệu đã lưu bị hỏng không làm trắng trang', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('todos', '{hỏng'))
+  await page.goto('/')
+  await expect(page.getByLabel('Tên công việc')).toBeVisible()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})

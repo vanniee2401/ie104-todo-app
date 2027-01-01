@@ -3,6 +3,7 @@ import {
   MAX_TITLE_LENGTH,
   countRemaining,
   createTask,
+  filterTasks,
   loadTasks,
   removeTask,
   saveTasks,
@@ -15,10 +16,17 @@ const ERROR_MESSAGES = {
   too_long: `Tên công việc tối đa ${MAX_TITLE_LENGTH} ký tự.`,
 }
 
+const FILTERS = [
+  { value: 'all', label: 'Tất cả' },
+  { value: 'active', label: 'Chưa xong' },
+  { value: 'done', label: 'Đã xong' },
+]
+
 export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
   const [title, setTitle] = useState('')
   const [error, setError] = useState(null)
+  const [filter, setFilter] = useState('all')
 
   useEffect(() => saveTasks(tasks), [tasks])
 
@@ -66,8 +74,21 @@ export default function App() {
         )}
       </form>
 
+      <div className="filters" role="group" aria-label="Lọc công việc">
+        {FILTERS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <ul>
-        {tasks.map((task) => (
+        {filterTasks(tasks, filter).map((task) => (
           <li key={task.id}>
             <label>
               <input

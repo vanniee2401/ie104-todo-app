@@ -44,3 +44,13 @@ it('đánh dấu hoàn thành làm giảm số việc còn lại', async () => {
   await user.click(screen.getByRole('checkbox', { name: 'Mua sữa' }))
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
 })
+
+it('xóa đúng việc được chọn', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await addTask(user, 'Mua sữa')
+  await addTask(user, 'Nộp báo cáo')
+  await user.click(screen.getAllByRole('button', { name: 'Xóa' })[0])
+  expect(screen.queryByText('Mua sữa')).not.toBeInTheDocument()
+  expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
+})

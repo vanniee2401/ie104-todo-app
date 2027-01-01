@@ -3,6 +3,7 @@ import {
   countRemaining,
   createTask,
   loadTasks,
+  removeTask,
   saveTasks,
   toggleTask,
 } from './todo'
@@ -53,6 +54,16 @@ describe('toggleTask', () => {
   it('không sửa danh sách ban đầu', () => {
     toggleTask(tasks, 'a')
     expect(tasks[0].done).toBe(false)
+  })
+})
+
+describe('removeTask', () => {
+  it('chỉ xóa đúng việc được chọn', () => {
+    expect(removeTask(tasks, 'a')).toEqual([tasks[1]])
+  })
+
+  it('giữ nguyên danh sách khi id không tồn tại', () => {
+    expect(removeTask(tasks, 'khong-co')).toEqual(tasks)
   })
 })
 

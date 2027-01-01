@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from './lib/analytics'
 import {
   MAX_TITLE_LENGTH,
   countRemaining,
@@ -40,17 +41,29 @@ export default function App() {
     event.preventDefault()
     const reason = validateTitle(title)
     setError(reason)
-    if (reason) return
-    setTasks([...tasks, createTask(title)])
+    if (reason) {
+      track('task_invalid', { reason })
+      return
+    }
+    const task = createTask(title)
+    setTasks([...tasks, task])
+    track('add_task', { title_length: task.title.length })
     setTitle('')
   }
 
   function handleToggle(task) {
     setTasks(toggleTask(tasks, task.id))
+    if (!task.done) track('complete_task')
   }
 
   function handleDelete(task) {
     setTasks(removeTask(tasks, task.id))
+    track('delete_task', { was_done: task.done })
+  }
+
+  function handleFilter(value) {
+    setFilter(value)
+    track('change_filter', { filter: value })
   }
 
   return (
@@ -86,7 +99,7 @@ export default function App() {
             key={value}
             type="button"
             aria-pressed={filter === value}
-            onClick={() => setFilter(value)}
+            onClick={() => handleFilter(value)}
           >
             {label}
           </button>

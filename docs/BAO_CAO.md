@@ -13,9 +13,9 @@
 
 | Mức | File | Số test |
 | --- | --- | --- |
-| Unit | `src/lib/todo.test.js` | 17 |
+| Unit | `src/lib/todo.test.js` | 21 |
 | Giao diện | `src/App.test.jsx`, `src/App.analytics.test.jsx` | 9 |
-| E2E | `e2e/todo.spec.js` | 5 |
+| E2E | `e2e/todo.spec.js` | 6 |
 
 Unit test có đủ giá trị biên của tên công việc: 0, 1, 100 và 101 ký tự. Logic danh sách nằm trong các hàm thuần ở `src/lib/todo.js`, tách khỏi giao diện ở `src/App.jsx`.
 

@@ -119,4 +119,8 @@ Crashlytics được bật trong `src/lib/firebase.js`, ngay khi nạp module, t
 
 Không sự kiện nào gửi tên công việc.
 
-> **Cần bổ sung sau khi có người dùng thật:** ảnh DebugView (`images/b-debugview.png`), số người đã dùng, bảng số liệu, 3 nhận xét và 3 đề xuất.
+Kiểm tra trên bản production ngày 01/01/2027, bật chế độ debug bằng Google Tag Assistant vì tiện ích Google Analytics Debugger đã ngừng hỗ trợ. DebugView nhận đủ 5 sự kiện:
+
+![DebugView nhận đủ 5 sự kiện của ứng dụng](images/b-debugview.png)
+
+> **Cần bổ sung sau khi có người dùng thật:** số người đã dùng, bảng số liệu, 3 nhận xét và 3 đề xuất.

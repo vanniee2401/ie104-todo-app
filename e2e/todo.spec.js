@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test'
+
+async function addTask(page, title) {
+  await page.getByLabel('Tên công việc').fill(title)
+  await page.getByRole('button', { name: 'Thêm' }).click()
+}
+
+test('thêm rồi hoàn thành một việc', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Nộp báo cáo')
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})
+
+test('tải lại trang vẫn còn dữ liệu', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Mua sữa')
+  await addTask(page, 'Nộp báo cáo')
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await page.reload()
+  await expect(page.getByRole('checkbox', { name: 'Mua sữa' })).not.toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Nộp báo cáo' })).toBeChecked()
+  await expect(page.getByText('Còn 1 việc')).toBeVisible()
+})

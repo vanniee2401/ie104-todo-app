@@ -37,3 +37,8 @@ test('thêm, hoàn thành rồi lọc công việc', async ({ page }) => {
   await expect(page.getByRole('checkbox')).toHaveCount(1)
   await expect(page.getByRole('checkbox', { name: 'Nộp báo cáo' })).toBeVisible()
 })
+
+test('tab trình duyệt hiện tiêu đề của trang', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle('Việc cần làm')
+})

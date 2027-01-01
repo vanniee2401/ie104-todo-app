@@ -1,0 +1,34 @@
+export const MAX_TITLE_LENGTH = 100
+const STORAGE_KEY = 'todos'
+
+// Trả về mã lỗi của tên công việc, hoặc null nếu hợp lệ
+export function validateTitle(title) {
+  const length = title.trim().length
+  if (length === 0) return 'empty'
+  if (length > MAX_TITLE_LENGTH) return 'too_long'
+  return null
+}
+
+export function createTask(title) {
+  const reason = validateTitle(title)
+  if (reason) throw new Error(`Tên công việc không hợp lệ: ${reason}`)
+  return { id: crypto.randomUUID(), title: title.trim(), done: false }
+}
+
+export function toggleTask(tasks, id) {
+  return tasks.map((task) =>
+    task.id === id ? { ...task, done: !task.done } : task,
+  )
+}
+
+export function countRemaining(tasks) {
+  return tasks.filter((task) => !task.done).length
+}
+
+export function loadTasks() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+}
+
+export function saveTasks(tasks) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+}

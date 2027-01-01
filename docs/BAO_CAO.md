@@ -19,12 +19,16 @@
 
 Unit test có đủ giá trị biên của tên công việc: 0, 1, 100 và 101 ký tự. Logic danh sách nằm trong các hàm thuần ở `src/lib/todo.js`, tách khỏi giao diện ở `src/App.jsx`.
 
-> **Cần bổ sung:** ảnh chạy `npm test` (`images/p1-npm-test.png`) và `npm run test:e2e` (`images/p1-e2e.png`).
+Kết quả chạy trên máy cá nhân (Windows, Node 24.24.0). Ảnh được chụp trước khi thêm test hồi quy của Mở rộng A (4 unit, 1 E2E), nên số test ít hơn bảng trên:
+
+![26 test của npm test đều qua](images/p1-npm-test.png)
+
+![5 test E2E đều qua](images/p1-e2e.png)
 
 ## Phần 2: GitHub Actions
 
 - Workflow xanh trên `main`: [lần chạy đầu tiên](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110191322), cả `unit-and-build` và `e2e` đều qua.
-- Pull request bị CI báo đỏ: [#1](https://github.com/vanniee2401/ie104-todo-app/pull/1), [log của job `unit-and-build`](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110235226/job/164462305362). PR này được mở lại thành [#9](https://github.com/vanniee2401/ie104-todo-app/pull/9).
+- Pull request bị CI báo đỏ: [#1](https://github.com/vanniee2401/ie104-todo-app/pull/1), [log của job `unit-and-build`](https://github.com/vanniee2401/ie104-todo-app/actions/runs/53110235226/job/164462305362). PR này được mở lại thành [#9](https://github.com/vanniee2401/ie104-todo-app/pull/9) để chụp ảnh, rồi đóng mà không merge.
 
 Trên nhánh `thu-loi`, test "thêm việc mới và cập nhật bộ đếm" bị cố ý đổi từ "Còn 1 việc" thành "Còn 2 việc". Log chỉ đúng dòng sai:
 
@@ -37,7 +41,15 @@ Tests  1 failed | 15 passed (16)
 
 Job `e2e` bị bỏ qua vì có `needs: unit-and-build`.
 
-> **Cần bổ sung:** ảnh workflow xanh (`images/p2-ci-xanh.png`) và ảnh pull request đỏ kèm log (`images/p2-ci-do.png`).
+Workflow xanh trên `main`:
+
+![Hai job unit-and-build và e2e đều xanh](images/p2-ci-xanh.png)
+
+Log của PR #9, dòng báo lỗi và vị trí test sai:
+
+![Log báo không tìm thấy chữ Còn 2 việc](images/p2-ci-do.png)
+
+![Log chỉ tới src/App.test.jsx dòng 19](images/p2-ci-do-vi-tri.png)
 
 ## Phần 3: pull request và bảo vệ nhánh main
 
@@ -53,7 +65,28 @@ Pull request đã merge:
 | [#5](https://github.com/vanniee2401/ie104-todo-app/pull/5) | Theo dõi lỗi bằng Crashlytics | 1 E2E |
 | [#6](https://github.com/vanniee2401/ie104-todo-app/pull/6) | Ghi sự kiện bằng Analytics | 3 giao diện |
 
-> **Cần bổ sung:** ảnh cấu hình bảo vệ nhánh (`images/p3-ruleset.png`), ảnh nút merge bị khóa ở PR #9 (`images/p3-merge-khoa.png`), và thông báo GitHub trả về khi thử push thẳng lên `main`.
+Cấu hình bảo vệ nhánh:
+
+![Quy tắc Bảo vệ main đang Active](images/p3-ruleset-1.png)
+
+![Bắt buộc pull request, 0 người duyệt](images/p3-ruleset-2.png)
+
+![Bắt buộc unit-and-build và e2e, nhánh phải cập nhật](images/p3-ruleset-3.png)
+
+Thử push thẳng lên `main`, GitHub từ chối:
+
+```text
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: - Changes must be made through a pull request.
+remote: - 2 of 2 required status checks are expected.
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+```
+
+![Thông báo GitHub từ chối push thẳng](images/p3-push-bi-chan.png)
+
+Pull request có test đỏ bị khóa nút merge (PR #9):
+
+![Nút Merge pull request bị khóa vì check bắt buộc thất bại](images/p3-merge-khoa.png)
 
 ## Phần 4: deploy lên Vercel
 
@@ -66,7 +99,7 @@ Thời gian từ lúc merge đến lúc production cập nhật: **khoảng 8 gi
 
 Crashlytics được bật trong `src/lib/firebase.js`, ngay khi nạp module, thay vì bằng component `<FirebaseCrashlytics>` trong `App`. Component đó khởi động trong `useEffect`, nên khi `App` sập ngay ở lần render đầu thì nó chưa kịp chạy và lỗi không được gửi.
 
-> **Cần bổ sung sau khi cấu hình Firebase:** ảnh lỗi thử và thời gian chờ thật (`images/a-loi-thu.png`); ảnh issue crash do dữ liệu hỏng, có mã phiên bản (`images/a-crash.png`); ảnh lỗi đã bắt sau khi sửa (`images/a-da-bat.png`); link pull request sửa lỗi.
+> **Cần bổ sung sau khi cấu hình Firebase:** ảnh lỗi thử và thời gian chờ thật (`images/a-loi-thu.png`); ảnh issue crash do dữ liệu hỏng, có mã phiên bản (`images/a-crash.png`); ảnh lỗi đã bắt sau khi sửa (`images/a-da-bat.png`); kết quả sau khi merge [PR #10](https://github.com/vanniee2401/ie104-todo-app/pull/10) sửa lỗi kèm test hồi quy.
 
 **Vì sao test ở Phần 1 không phát hiện lỗi này?** Các test đều bắt đầu với localStorage trống hoặc với dữ liệu do chính ứng dụng ghi ra, nên `JSON.parse` luôn nhận được JSON hợp lệ. Không test nào đặt dữ liệu hỏng vào khóa `todos`. Test chỉ kiểm tra những tình huống người viết đã nghĩ tới.
 

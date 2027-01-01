@@ -4,6 +4,7 @@ import {
   countRemaining,
   createTask,
   loadTasks,
+  removeTask,
   saveTasks,
   toggleTask,
   validateTitle,
@@ -32,6 +33,10 @@ export default function App() {
 
   function handleToggle(task) {
     setTasks(toggleTask(tasks, task.id))
+  }
+
+  function handleDelete(task) {
+    setTasks(removeTask(tasks, task.id))
   }
 
   return (
@@ -72,6 +77,9 @@ export default function App() {
               />
               <span>{task.title}</span>
             </label>
+            <button type="button" onClick={() => handleDelete(task)}>
+              Xóa
+            </button>
           </li>
         ))}
       </ul>

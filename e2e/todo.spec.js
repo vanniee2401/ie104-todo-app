@@ -22,3 +22,18 @@ test('tải lại trang vẫn còn dữ liệu', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: 'Nộp báo cáo' })).toBeChecked()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 })
+
+test('thêm, hoàn thành rồi lọc công việc', async ({ page }) => {
+  await page.goto('/')
+  await addTask(page, 'Mua sữa')
+  await addTask(page, 'Nộp báo cáo')
+  await page.getByRole('checkbox', { name: 'Mua sữa' }).check()
+
+  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await expect(page.getByRole('checkbox')).toHaveCount(1)
+  await expect(page.getByRole('checkbox', { name: 'Mua sữa' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Chưa xong' }).click()
+  await expect(page.getByRole('checkbox')).toHaveCount(1)
+  await expect(page.getByRole('checkbox', { name: 'Nộp báo cáo' })).toBeVisible()
+})

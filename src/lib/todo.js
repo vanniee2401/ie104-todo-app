@@ -25,6 +25,13 @@ export function removeTask(tasks, id) {
   return tasks.filter((task) => task.id !== id)
 }
 
+// filter: 'all' | 'active' | 'done'
+export function filterTasks(tasks, filter) {
+  if (filter === 'active') return tasks.filter((task) => !task.done)
+  if (filter === 'done') return tasks.filter((task) => task.done)
+  return tasks
+}
+
 export function countRemaining(tasks) {
   return tasks.filter((task) => !task.done).length
 }

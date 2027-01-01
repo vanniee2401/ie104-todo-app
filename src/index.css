@@ -63,8 +63,10 @@ button[aria-pressed='true'] { color: #fff; background: var(--accent); }
 button:hover { border-color: var(--accent); }
 :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
 
+.filters { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 1.5rem; }
+
 ul {
-  margin: 1.5rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
   background: var(--surface);

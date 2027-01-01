@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   countRemaining,
   createTask,
+  filterTasks,
   loadTasks,
   removeTask,
   saveTasks,
@@ -64,6 +65,16 @@ describe('removeTask', () => {
 
   it('giữ nguyên danh sách khi id không tồn tại', () => {
     expect(removeTask(tasks, 'khong-co')).toEqual(tasks)
+  })
+})
+
+describe('filterTasks', () => {
+  it.each([
+    ['all', ['a', 'b']],
+    ['active', ['a']],
+    ['done', ['b']],
+  ])('lọc theo %s', (filter, ids) => {
+    expect(filterTasks(tasks, filter).map((task) => task.id)).toEqual(ids)
   })
 })
 

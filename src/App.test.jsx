@@ -54,3 +54,20 @@ it('xóa đúng việc được chọn', async () => {
   expect(screen.queryByText('Mua sữa')).not.toBeInTheDocument()
   expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
 })
+
+it('lọc danh sách nhưng vẫn đếm trên toàn bộ công việc', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await addTask(user, 'Mua sữa')
+  await addTask(user, 'Nộp báo cáo')
+  await user.click(screen.getByRole('checkbox', { name: 'Mua sữa' }))
+
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+  expect(screen.getByText('Mua sữa')).toBeInTheDocument()
+  expect(screen.queryByText('Nộp báo cáo')).not.toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
+  expect(screen.queryByText('Mua sữa')).not.toBeInTheDocument()
+  expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
+})

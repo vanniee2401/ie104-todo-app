@@ -108,4 +108,40 @@ Thời gian từ lúc merge đến lúc production cập nhật: **khoảng 8 gi
 
 Không sự kiện nào gửi tên công việc.
 
-> **Cần bổ sung sau khi có người dùng thật:** ảnh DebugView (`images/b-debugview.png`), số người đã dùng, bảng số liệu, 3 nhận xét và 3 đề xuất.
+Kiểm tra trên bản production ngày 01/01/2027, bật chế độ debug bằng Google Tag Assistant vì tiện ích Google Analytics Debugger đã ngừng hỗ trợ. DebugView nhận đủ 5 sự kiện:
+
+![DebugView nhận đủ 5 sự kiện của ứng dụng](images/b-debugview.png)
+
+Ba tham số `filter`, `reason` và `was_done` được khai báo ở Custom definitions:
+
+![Ba custom dimension filter, reason và was_done](images/b-custom-definitions.png)
+
+### Số liệu ngày 01/01/2027
+
+5 người dùng thử, không tính người làm bài.
+
+| Sự kiện | Số lần | Số người dùng (theo Analytics) | Chi tiết |
+| --- | --- | --- | --- |
+| `add_task` | 52 | 5 | |
+| `change_filter` | 52 | 6 | `active` 22, `all` 16, `done` 14 |
+| `complete_task` | 28 | 5 | |
+| `delete_task` | 25 | 3 | `was_done`: `true` 15, `false` 10 |
+| `task_invalid` | 1 | | `empty` 1 |
+
+![Báo cáo Events của Google Analytics ngày 01/01/2027](images/b-su-kien.png)
+
+Số lần và số người dùng lấy từ báo cáo Events, xem ngày 02/01/2027. Chi tiết tham số lấy từ trang Realtime trong ngày 01/01/2027, vì các tham số được khai báo sau khi mọi người dùng thử:
+
+![Số lần chọn từng bộ lọc](images/b-bo-loc.png) ![Số lần xóa việc đã xong và chưa xong](images/b-xoa-viec.png)
+
+Giới hạn của số liệu:
+
+- Số liệu có lẫn thao tác kiểm tra DebugView của người làm bài: 2 `add_task`, 2 `change_filter`, 1 `complete_task`, 1 `delete_task` và 1 `task_invalid`. Lần `task_invalid` duy nhất nhiều khả năng là từ đây.
+- Analytics đếm 15 người dùng, nhiều hơn số người được mời, nhưng nhiều nhất chỉ 6 người dùng có thao tác trên danh sách. Phần còn lại chỉ mở trang, có thể là máy chủ tạo ảnh xem trước khi gửi link.
+- Mẫu chỉ có 5 người nên các tỉ lệ dưới đây chỉ mang tính gợi ý.
+
+### Nhận xét và đề xuất
+
+1. **Số lần hoàn thành bằng khoảng 54% số lần thêm việc** (28/52). Đề xuất: hiện tiến độ, ví dụ "Đã xong 3/5", bên cạnh số việc còn lại.
+2. **Bộ lọc "Chưa xong" được chọn nhiều nhất**, 22/52 lần, khoảng 42%. Đề xuất: nhớ bộ lọc đã chọn, vì hiện nay tải lại trang là quay về "Tất cả".
+3. **40% số lần xóa là việc chưa xong** (10/25). Có thể do gõ nhầm hoặc đổi ý, số liệu không cho biết lý do. Đề xuất: cho sửa tên công việc và hoàn tác khi xóa.
